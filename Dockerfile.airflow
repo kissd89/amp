@@ -1,0 +1,17 @@
+FROM apache/airflow:3.1.6
+
+USER root
+ENV PATH="/root/.local/bin:${PATH}"
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends bash curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements_airflow.in /tmp/requirements.in
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh \
+    && uv pip compile /tmp/requirements.in -o /tmp/requirements.txt \
+    && uv pip install --system -r /tmp/requirements.txt \
+    && uv venv /opt/dbt-venv \
+    && uv pip install --python /opt/dbt-venv/bin/python dbt-core==1.9.0 dbt-postgres==1.9.0 protobuf==5.28.3
+
+USER airflow
+

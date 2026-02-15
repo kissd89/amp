@@ -1,0 +1,43 @@
+version: '3'
+
+tasks:
+  up:
+    desc: Start all services (build images)
+    cmds:
+      - docker compose up --build -d
+
+  down:
+    desc: Stop services and remove volumes
+    cmds:
+      - docker compose down --volumes
+
+  restart:
+    desc: Restart services
+    cmds:
+      - task down
+      - task up
+
+  uv_init:
+    aliases: [ui]
+    desc: Initialize uv environment
+    cmds:
+      - uv venv --clear
+
+  install:
+    aliases: [i]
+    desc: Install dependencies
+    cmds:
+      - uv pip compile requirements_test.in -o requirements_test.txt
+      - uv pip install -r requirements_test.txt
+
+  ruff-fix:
+    aliases: [rf]
+    desc: Run ruff lint and fix issues in Python files
+    cmds:
+      - uv run ruff check --fix .
+
+  tests:
+    aliases: [t]
+    desc: Run tests
+    cmds:
+      - pytest -v --tb=short --disable-warnings

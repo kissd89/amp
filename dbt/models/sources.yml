@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: tomorrow_forecast_raw
+      - name: tomorrow_history_raw

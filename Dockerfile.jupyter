@@ -1,0 +1,18 @@
+FROM python:3.11.7@sha256:63bec515ae23ef6b4563d29e547e81c15d80bf41eff5969cb43d034d333b63b8
+
+WORKDIR /app
+ENV PATH="/root/.local/bin:/app/.venv/bin:$PATH"
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+COPY ./requirements_jupyter.in /tmp/requirements.in
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && curl -LsSf https://astral.sh/uv/install.sh | sh \
+    && uv pip compile /tmp/requirements.in -o /tmp/requirements.txt \
+    && uv pip install --system -r /tmp/requirements.txt \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/* /tmp/requirements.*

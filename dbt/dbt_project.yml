@@ -1,0 +1,20 @@
+name: tomorrow_dbt
+version: '1.0.0'
+config-version: 2
+
+profile: tomorrow
+
+model-paths:
+  - models
+
+models:
+  tomorrow_dbt:
+    staging:
+      +schema: analytics
+      +materialized: view
+    intermediates:
+      +schema: analytics
+      +materialized: view
+    marts:
+      +schema: analytics
+      +materialized: table
